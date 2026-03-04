@@ -20,7 +20,7 @@ module.exports = defineConfig({
         PORT: "3000",
         BUG_MODE: process.env.BUG_MODE || "0",
       },
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: !(process.env.CI || process.env.BUG_MODE === "1"),
     },
     {
       command: "npm run dev --prefix client",
